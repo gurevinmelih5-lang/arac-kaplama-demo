@@ -1,0 +1,166 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  gap: var(--p-space-4);
+  padding: var(--p-space-4);
+  background:
+    radial-gradient(ellipse 70% 60% at 38% 62%, hsl(220 12% 17%) 0%, transparent 70%),
+    var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--p-font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+
+/* ---- Sahne alanı ---- */
+.alan {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--p-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--c-border);
+}
+#sahne { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+.marka { position: absolute; left: var(--p-space-5); top: var(--p-space-5); display: grid; gap: 2px; pointer-events: none; }
+.marka__ad { font-family: var(--p-font-display); font-weight: 600; font-size: 20px; letter-spacing: .01em; }
+.marka__alt { color: var(--c-text-mute); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Önce / sonra */
+.bolme { position: absolute; inset: 0; pointer-events: none; }
+.bolme__cizgi {
+  position: absolute; top: 0; bottom: 0; left: var(--x); width: 1.5px; transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent, hsl(0 0% 100% / .75) 14%, hsl(0 0% 100% / .75) 86%, transparent);
+}
+.bolme__tut {
+  position: absolute; left: var(--x); top: 50%; width: 48px; height: 48px; transform: translate(-50%, -50%);
+  border-radius: var(--p-radius-full); border: 1px solid var(--c-border-strong);
+  background: hsl(220 12% 10% / .8); backdrop-filter: blur(12px);
+  display: grid; place-items: center; pointer-events: auto; cursor: ew-resize; touch-action: none;
+  box-shadow: 0 8px 30px hsl(0 0% 0% / .5);
+  transition: transform var(--p-dur-fast) var(--p-ease-out), border-color var(--p-dur-fast);
+}
+.bolme__tut:hover, .bolme__tut.tutuluyor { border-color: var(--c-accent); transform: translate(-50%, -50%) scale(1.06); }
+.etiket {
+  position: absolute; top: var(--p-space-5); padding: 5px 12px; border-radius: var(--p-radius-full);
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  background: hsl(220 12% 10% / .7); backdrop-filter: blur(10px); border: 1px solid var(--c-border);
+  transition: opacity var(--p-dur-med);
+}
+.etiket--once { left: var(--x); transform: translateX(calc(-100% - 14px)); }
+.etiket--sonra { left: var(--x); transform: translateX(14px); color: var(--c-accent); }
+
+/* Görünüm çubuğu */
+.gorunum {
+  position: absolute; left: 50%; bottom: var(--p-space-5); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px; padding: 4px;
+  background: var(--panel-bg); backdrop-filter: blur(var(--panel-blur)); -webkit-backdrop-filter: blur(var(--panel-blur));
+  border: 1px solid var(--c-border); border-radius: var(--p-radius-full);
+}
+.gorunum button {
+  border: 0; background: transparent; padding: 7px 14px; border-radius: var(--p-radius-full);
+  color: var(--c-text-dim); font-size: 13px; transition: background var(--p-dur-fast), color var(--p-dur-fast);
+}
+.gorunum button:hover { background: var(--chip-bg); color: var(--c-text); }
+.gorunum button[aria-pressed="true"] { color: var(--c-accent); }
+.gorunum__ayrac { width: 1px; height: 18px; background: var(--c-border); margin: 0 4px; }
+
+.alt-not {
+  position: absolute; left: var(--p-space-5); right: var(--p-space-5); bottom: 4px; margin: 0;
+  font-size: 10.5px; color: var(--c-text-mute); text-align: center; pointer-events: none; display: none;
+}
+
+/* Yükleme */
+.yukleme { position: absolute; inset: 0; display: grid; place-items: center; background: var(--c-bg); transition: opacity .5s var(--p-ease-out); z-index: 5; }
+.yukleme.bitti { opacity: 0; pointer-events: none; animation: yuklemeGizle 0s .6s forwards; }
+@keyframes yuklemeGizle { to { visibility: hidden; } }
+.yukleme__ic { display: grid; gap: 14px; width: min(260px, 70%); text-align: center; }
+.yukleme__ad { font-family: var(--p-font-display); font-size: 16px; color: var(--c-text-dim); }
+.yukleme__bar { height: 3px; border-radius: 3px; background: var(--p-ink-700); overflow: hidden; }
+.yukleme__bar i { display: block; height: 100%; width: 0; background: var(--c-accent); transition: width .2s linear; }
+
+/* ---- Panel ---- */
+.panel {
+  min-height: 0; display: flex; flex-direction: column;
+  background: var(--panel-bg); backdrop-filter: blur(var(--panel-blur)); -webkit-backdrop-filter: blur(var(--panel-blur));
+  border-radius: var(--p-radius-lg); box-shadow: var(--shadow-panel); overflow: hidden;
+}
+.panel__giris { padding: var(--p-space-5) var(--p-space-5) var(--p-space-3); }
+.panel__giris h1 { margin: 0; font-family: var(--p-font-display); font-weight: 500; font-size: 21px; line-height: 1.25; letter-spacing: -.005em; }
+.panel__ic { flex: 1; overflow-y: auto; padding: var(--p-space-2) var(--p-space-5) var(--p-space-5); display: grid; gap: var(--p-space-5); align-content: start; scrollbar-width: thin; scrollbar-color: var(--p-ink-700) transparent; }
+
+.grup { display: grid; gap: var(--p-space-3); }
+.grup[hidden] { display: none; }
+.grup__baslik { display: flex; align-items: baseline; justify-content: space-between; margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--c-text-mute); }
+.grup__deger { letter-spacing: 0; text-transform: none; font-weight: 500; font-size: 12.5px; color: var(--c-text-dim); }
+
+.satir { display: flex; flex-wrap: wrap; gap: var(--p-space-2); }
+.chip {
+  border: 1px solid var(--c-border); background: var(--chip-bg); padding: 8px 14px; border-radius: var(--p-radius-full);
+  font-size: 13px; color: var(--c-text-dim);
+  transition: background var(--p-dur-fast), border-color var(--p-dur-fast), color var(--p-dur-fast), transform var(--p-dur-fast) var(--p-ease-out);
+}
+.chip:hover { border-color: var(--c-border-strong); color: var(--c-text); }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { background: var(--chip-bg-active); border-color: var(--chip-border-active); color: var(--c-text); }
+
+.kart-satir { display: grid; gap: var(--p-space-2); }
+.kart {
+  text-align: left; border: 1px solid var(--c-border); background: var(--chip-bg); padding: 12px 14px; border-radius: var(--p-radius-md);
+  display: grid; gap: 2px; transition: background var(--p-dur-fast), border-color var(--p-dur-fast);
+}
+.kart:hover { border-color: var(--c-border-strong); }
+.kart[aria-pressed="true"] { background: var(--chip-bg-active); border-color: var(--chip-border-active); }
+.kart__ad { font-weight: 600; font-size: 14px; }
+.kart__not { font-size: 12.5px; color: var(--c-text-dim); }
+
+.swatch {
+  width: var(--swatch-size); height: var(--swatch-size); border-radius: var(--p-radius-full); padding: 0; background: var(--c);
+  border: 2px solid transparent; box-shadow: inset 0 0 0 1px hsl(0 0% 100% / .18), inset 0 -8px 12px hsl(0 0% 0% / .25), inset 0 6px 10px hsl(0 0% 100% / .12);
+  transition: transform var(--p-dur-fast) var(--p-ease-out), border-color var(--p-dur-fast);
+}
+.swatch:hover { transform: scale(1.08); }
+.swatch[aria-pressed="true"] { border-color: var(--c-accent); outline: 2px solid var(--p-ink-900); outline-offset: -5px; }
+
+.anahtar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--c-border); border-radius: var(--p-radius-md); background: var(--chip-bg); font-size: 13px; color: var(--c-text-dim); }
+.anahtar[hidden] { display: none; }
+.anahtar button { width: 40px; height: 24px; border-radius: 12px; border: 0; padding: 0; position: relative; background: var(--p-ink-700); transition: background var(--p-dur-fast); flex: none; }
+.anahtar button::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--p-white); transition: transform var(--p-dur-fast) var(--p-ease-out); }
+.anahtar button[aria-pressed="true"] { background: var(--c-accent); }
+.anahtar button[aria-pressed="true"]::after { transform: translateX(16px); }
+
+.ozet { border: 1px solid var(--c-border-strong); border-radius: var(--p-radius-md); padding: 14px; display: grid; gap: 10px; background: hsl(0 0% 100% / .03); }
+.ozet__metin { margin: 0; white-space: pre-line; font-size: 12.5px; color: var(--c-text-dim); line-height: 1.55; }
+.ozet__satir { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 0; padding: 10px 16px; border-radius: var(--p-radius-full); font-weight: 600; font-size: 13px; background: var(--btn-bg); color: var(--btn-fg); text-decoration: none; transition: filter var(--p-dur-fast), transform var(--p-dur-fast) var(--p-ease-out); }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.97); }
+.btn--ikincil { background: var(--chip-bg); color: var(--c-text); border: 1px solid var(--c-border-strong); }
+.uyari { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--c-text-mute); }
+
+.bildirim {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 10px 18px; border-radius: var(--p-radius-full); background: var(--p-ink-100); color: var(--p-ink-950); font-weight: 600; font-size: 13px;
+  transition: opacity var(--p-dur-med), transform var(--p-dur-med) var(--p-ease-out); z-index: 20;
+}
+.bildirim.goster { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- Telefon ---- */
+@media (max-width: 860px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 56vh minmax(0, 1fr); gap: var(--p-space-3); padding: var(--p-space-3); height: 100dvh; }
+  .gorunum { bottom: var(--p-space-3); }
+  .gorunum button { padding: 6px 10px; font-size: 12px; }
+  .panel__giris h1 { font-size: 18px; }
+  .marka__ad { font-size: 17px; }
+  .etiket { top: auto; bottom: 58px; }
+  .bolme__tut { top: 42%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 1ms !important; }
+}

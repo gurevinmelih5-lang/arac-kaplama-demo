@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aracını Gör — PPF ve kaplama seçici</title>
+<meta name="description" content="PPF, renk değişimi ve cam filmini yaptırmadan önce aracının nasıl duracağını gör.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/stil.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+  <main class="alan" id="alan">
+    <canvas id="sahne" aria-label="Aracın üç boyutlu görünümü"></canvas>
+
+    <header class="marka">
+      <span class="marka__ad" id="markaAd"></span>
+      <span class="marka__alt" id="markaAlt"></span>
+    </header>
+
+    <div class="bolme" id="bolme" style="--x:50%">
+      <span class="etiket etiket--once">Önce</span>
+      <span class="etiket etiket--sonra">Sonra</span>
+      <div class="bolme__cizgi"></div>
+      <button class="bolme__tut" id="bolmeTut" role="slider" aria-label="Önce ve sonra karşılaştırması"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5 2 10l5 5M13 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="gorunum" aria-label="Görünüm">
+      <button data-gorunum="on">Ön</button>
+      <button data-gorunum="uc">Üçte dört</button>
+      <button data-gorunum="yan">Yan</button>
+      <button data-gorunum="arka">Arka</button>
+      <span class="gorunum__ayrac"></span>
+      <button id="donBtn" aria-pressed="true">Döndür</button>
+    </nav>
+
+    <p class="alt-not" id="altNot"></p>
+
+    <div class="yukleme" id="yukleme" role="status">
+      <div class="yukleme__ic">
+        <span class="yukleme__ad">Araç hazırlanıyor</span>
+        <div class="yukleme__bar"><i id="yuklemeBar"></i></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Kaplama seçenekleri">
+    <div class="panel__giris">
+      <h1 id="slogan"></h1>
+    </div>
+    <div class="panel__ic" id="panelIc"></div>
+  </aside>
+
+  <script type="module" src="js/ana.js"></script>
+</body>
+</html>

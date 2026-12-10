@@ -1,0 +1,50 @@
+/* Aracını Gör — tasarım token'ları: ilkel → anlamsal → bileşen */
+:root {
+  /* İlkel */
+  --p-ink-950: hsl(220 14% 5%);
+  --p-ink-900: hsl(220 12% 8%);
+  --p-ink-800: hsl(220 10% 12%);
+  --p-ink-700: hsl(220 9% 18%);
+  --p-ink-500: hsl(220 8% 42%);
+  --p-ink-300: hsl(220 8% 68%);
+  --p-ink-100: hsl(220 14% 92%);
+  --p-white: hsl(0 0% 100%);
+  --p-amber-400: hsl(38 92% 62%);
+  --p-amber-500: hsl(38 90% 54%);
+
+  --p-font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --p-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --p-space-1: 4px;  --p-space-2: 8px;  --p-space-3: 12px; --p-space-4: 16px;
+  --p-space-5: 24px; --p-space-6: 32px; --p-space-7: 48px;
+
+  --p-radius-sm: 10px; --p-radius-md: 16px; --p-radius-lg: 24px; --p-radius-full: 999px;
+
+  --p-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --p-dur-fast: 160ms; --p-dur-med: 320ms;
+
+  /* Anlamsal */
+  --c-bg: var(--p-ink-950);
+  --c-surface: hsl(220 12% 10% / .72);
+  --c-surface-solid: var(--p-ink-900);
+  --c-border: hsl(0 0% 100% / .09);
+  --c-border-strong: hsl(0 0% 100% / .18);
+  --c-text: var(--p-ink-100);
+  --c-text-dim: var(--p-ink-300);
+  --c-text-mute: var(--p-ink-500);
+  --c-accent: var(--p-amber-400);
+  --c-accent-press: var(--p-amber-500);
+  --c-on-accent: hsl(220 14% 8%);
+
+  /* Bileşen */
+  --panel-w: 380px;
+  --panel-bg: var(--c-surface);
+  --panel-blur: 22px;
+  --chip-bg: hsl(0 0% 100% / .05);
+  --chip-bg-active: hsl(38 92% 62% / .14);
+  --chip-border-active: var(--c-accent);
+  --swatch-size: 40px;
+  --btn-bg: var(--c-accent);
+  --btn-fg: var(--c-on-accent);
+  --shadow-panel: 0 30px 80px -20px hsl(0 0% 0% / .7), 0 0 0 1px var(--c-border);
+}
